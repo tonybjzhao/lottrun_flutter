@@ -1,6 +1,6 @@
 import '../models/lottery_draw.dart';
 
-// US Powerball — 2024 draws. Updated: 2026-11-28
+// US Powerball — 2024 draws. Updated: 2026-11-29
 // Source: NY Open Data / lottery.net
 final List<LotteryDraw> kUsPowerballDraws = [
   LotteryDraw(lotteryId: 'us_powerball', drawDate: DateTime(2026, 11, 25), mainNumbers: [23, 43, 57, 58, 68], bonusNumbers: [12]),
