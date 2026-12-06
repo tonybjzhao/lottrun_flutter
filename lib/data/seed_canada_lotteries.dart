@@ -1,9 +1,10 @@
 import '../models/lottery_draw.dart';
 
-const String kCanadaLotteryHistoryUpdatedAt = '2026-12-05';
+const String kCanadaLotteryHistoryUpdatedAt = '2026-12-06';
 
 /// 120 real Lotto Max draws from lotto.net archives.
 final List<LotteryDraw> kCaLottoMaxDraws = [
+  LotteryDraw(lotteryId: 'ca_lotto_max', drawDate: DateTime(2026, 12, 4), mainNumbers: [20, 22, 24, 36, 38, 44, 45], bonusNumbers: [5]),
   LotteryDraw(lotteryId: 'ca_lotto_max', drawDate: DateTime(2026, 12, 1), mainNumbers: [11, 19, 21, 25, 28, 32, 49], bonusNumbers: [18]),
   LotteryDraw(lotteryId: 'ca_lotto_max', drawDate: DateTime(2026, 11, 27), mainNumbers: [5, 9, 10, 20, 25, 34, 45], bonusNumbers: [32]),
   LotteryDraw(lotteryId: 'ca_lotto_max', drawDate: DateTime(2026, 11, 24), mainNumbers: [10, 11, 13, 17, 20, 29, 39], bonusNumbers: [19]),
@@ -123,7 +124,6 @@ final List<LotteryDraw> kCaLottoMaxDraws = [
   LotteryDraw(lotteryId: 'ca_lotto_max', drawDate: DateTime(2025, 10, 21), mainNumbers: [1, 7, 17, 18, 25, 28, 45], bonusNumbers: [12]),
   LotteryDraw(lotteryId: 'ca_lotto_max', drawDate: DateTime(2025, 10, 17), mainNumbers: [4, 19, 20, 23, 24, 43, 45], bonusNumbers: [5]),
   LotteryDraw(lotteryId: 'ca_lotto_max', drawDate: DateTime(2025, 10, 14), mainNumbers: [3, 9, 12, 15, 28, 30, 37], bonusNumbers: [1]),
-  LotteryDraw(lotteryId: 'ca_lotto_max', drawDate: DateTime(2025, 10, 10), mainNumbers: [4, 9, 10, 16, 33, 45, 50], bonusNumbers: [36]),
 ];
 
 /// 120 real Lotto 6/49 draws from lotto.net archives.
