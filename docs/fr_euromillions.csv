@@ -1,4 +1,5 @@
 lottery_id,draw_date,draw_number,main_1,main_2,main_3,main_4,main_5,supp_1,supp_2
+fr_euromillions,2026-12-11,26099,22,25,32,37,39,3,4
 fr_euromillions,2026-12-08,26098,11,22,24,26,36,5,8
 fr_euromillions,2026-12-04,26097,2,10,16,36,50,9,10
 fr_euromillions,2026-12-01,26096,10,14,15,17,23,8,12
@@ -498,4 +499,3 @@ fr_euromillions,2022-03-11,20222020,12,19,22,23,48,2,6
 fr_euromillions,2022-03-08,20222019,12,18,21,25,31,2,9
 fr_euromillions,2022-03-04,20222018,6,20,40,42,43,10,12
 fr_euromillions,2022-03-01,20222017,8,24,26,39,42,3,5
-fr_euromillions,2022-02-25,20222016,10,13,24,30,42,1,5
