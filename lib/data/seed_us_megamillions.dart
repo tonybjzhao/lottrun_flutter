@@ -1,6 +1,6 @@
 import '../models/lottery_draw.dart';
 
-// US Mega Millions — 2069 draws. Updated: 2026-12-14
+// US Mega Millions — 2069 draws. Updated: 2026-12-15
 // Source: NY Open Data / lottery.net
 final List<LotteryDraw> kUsMegaMillionsDraws = [
   LotteryDraw(lotteryId: 'us_megamillions', drawDate: DateTime(2026, 12, 11), mainNumbers: [10, 19, 33, 40, 41], bonusNumbers: [1]),
