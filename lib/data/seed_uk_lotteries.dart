@@ -1,6 +1,6 @@
 import '../models/lottery_draw.dart';
 
-const String kUkLotteryHistoryUpdatedAt = '2026-12-15';
+const String kUkLotteryHistoryUpdatedAt = '2026-12-16';
 
 /// 120 real UK Lotto draws from lotto.net archives.
 final List<LotteryDraw> kUkLottoDraws = [
@@ -128,6 +128,7 @@ final List<LotteryDraw> kUkLottoDraws = [
 
 /// 120 real EuroMillions draws from lotto.net archives.
 final List<LotteryDraw> kUkEuroMillionsDraws = [
+  LotteryDraw(lotteryId: 'uk_euromillions', drawDate: DateTime(2026, 12, 15), mainNumbers: [11, 19, 25, 43, 50], bonusNumbers: [2, 6]),
   LotteryDraw(lotteryId: 'uk_euromillions', drawDate: DateTime(2026, 12, 11), mainNumbers: [22, 25, 32, 37, 39], bonusNumbers: [3, 4]),
   LotteryDraw(lotteryId: 'uk_euromillions', drawDate: DateTime(2026, 12, 8), mainNumbers: [11, 22, 24, 26, 36], bonusNumbers: [5, 8]),
   LotteryDraw(lotteryId: 'uk_euromillions', drawDate: DateTime(2026, 12, 4), mainNumbers: [2, 10, 16, 36, 50], bonusNumbers: [9, 10]),
@@ -247,5 +248,4 @@ final List<LotteryDraw> kUkEuroMillionsDraws = [
   LotteryDraw(lotteryId: 'uk_euromillions', drawDate: DateTime(2025, 10, 31), mainNumbers: [5, 14, 38, 43, 45], bonusNumbers: [7, 11]),
   LotteryDraw(lotteryId: 'uk_euromillions', drawDate: DateTime(2025, 10, 28), mainNumbers: [7, 8, 24, 35, 49], bonusNumbers: [2, 12]),
   LotteryDraw(lotteryId: 'uk_euromillions', drawDate: DateTime(2025, 10, 24), mainNumbers: [7, 8, 25, 31, 45], bonusNumbers: [7, 12]),
-  LotteryDraw(lotteryId: 'uk_euromillions', drawDate: DateTime(2025, 10, 21), mainNumbers: [5, 24, 29, 40, 42], bonusNumbers: [6, 12]),
 ];
