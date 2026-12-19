@@ -1,9 +1,10 @@
 import '../models/lottery_draw.dart';
 
-const String kJpLoto7DrawsUpdatedAt = '2026-12-17';
+const String kJpLoto7DrawsUpdatedAt = '2026-12-19';
 
 /// 500 real Japan lottery draws from Lottolyzer
 final List<LotteryDraw> kJpLoto7Draws = [
+  LotteryDraw(lotteryId: 'jp_loto7', drawDate: DateTime(2026, 12, 18), mainNumbers: [2, 9, 12, 23, 26, 29, 36], bonusNumbers: [1, 10]),
   LotteryDraw(lotteryId: 'jp_loto7', drawDate: DateTime(2026, 12, 11), mainNumbers: [8, 12, 15, 17, 21, 31, 37], bonusNumbers: [5, 16]),
   LotteryDraw(lotteryId: 'jp_loto7', drawDate: DateTime(2026, 12, 4), mainNumbers: [3, 9, 12, 21, 25, 30, 35], bonusNumbers: [18, 24]),
   LotteryDraw(lotteryId: 'jp_loto7', drawDate: DateTime(2026, 11, 27), mainNumbers: [3, 4, 7, 11, 25, 31, 34], bonusNumbers: [10, 36]),
@@ -503,5 +504,4 @@ final List<LotteryDraw> kJpLoto7Draws = [
   LotteryDraw(lotteryId: 'jp_loto7', drawDate: DateTime(2017, 5, 5), mainNumbers: [7, 15, 22, 25, 31, 32, 35], bonusNumbers: [29, 36]),
   LotteryDraw(lotteryId: 'jp_loto7', drawDate: DateTime(2017, 4, 28), mainNumbers: [2, 4, 6, 11, 15, 19, 36], bonusNumbers: [23, 34]),
   LotteryDraw(lotteryId: 'jp_loto7', drawDate: DateTime(2017, 4, 21), mainNumbers: [3, 4, 6, 13, 22, 31, 36], bonusNumbers: [28, 34]),
-  LotteryDraw(lotteryId: 'jp_loto7', drawDate: DateTime(2017, 4, 14), mainNumbers: [4, 13, 16, 18, 22, 26, 33], bonusNumbers: [27, 29]),
 ];
