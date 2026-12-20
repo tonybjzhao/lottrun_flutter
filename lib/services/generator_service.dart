@@ -5,10 +5,38 @@ import '../models/lottery_draw.dart';
 
 class GeneratorService {
   static final GeneratorService _instance = GeneratorService._();
-  GeneratorService._();
+  GeneratorService._() : _rng = Random();
+  GeneratorService.seeded(int seed) : _rng = Random(seed);
   static GeneratorService get instance => _instance;
 
-  final _rng = Random();
+  final Random _rng;
+
+  static const _maxPatternAttempts = 60;
+
+  /// True for main-number sets that many players pick by hand (birthdays,
+  /// runs, sequences, single decade, all odd/even). Avoiding them does not
+  /// change the odds of winning, only how many winners share a prize.
+  static bool isPopularPattern(List<int> numbers, int poolMax) {
+    if (numbers.length < 4) return false;
+    final s = [...numbers]..sort();
+    if (poolMax > 31 && s.last <= 31) return true;
+    var run = 1;
+    for (var i = 1; i < s.length; i++) {
+      run = s[i] == s[i - 1] + 1 ? run + 1 : 1;
+      if (run >= 3) return true;
+    }
+    final step = s[1] - s[0];
+    var arithmetic = true;
+    for (var i = 2; i < s.length; i++) {
+      if (s[i] - s[i - 1] != step) arithmetic = false;
+    }
+    if (arithmetic) return true;
+    if (s.every((n) => n ~/ 10 == s.first ~/ 10)) return true;
+    if (s.every((n) => n.isOdd) || s.every((n) => n.isEven)) return true;
+    return false;
+  }
+
+  static String _setKey(List<int> numbers) => ([...numbers]..sort()).join(',');
 
   GeneratedPick generate({
     required Lottery lottery,
@@ -16,6 +44,7 @@ class GeneratorService {
     required List<LotteryDraw> history,
     List<int> lockedMainNumbers = const [],
     List<int> lockedBonusNumbers = const [],
+    Iterable<List<int>> avoidMainSets = const [],
   }) {
     // Sort newest-first so recency weights are applied correctly.
     final sorted = [...history]
@@ -26,13 +55,32 @@ class GeneratorService {
         ? <int>[]
         : lockedBonusNumbers;
 
-    final main = _generateMain(
+    final avoid = {
+      for (final d in history) _setKey(d.mainNumbers),
+      for (final set in avoidMainSets) _setKey(set),
+    };
+    bool acceptable(List<int> m) =>
+        !avoid.contains(_setKey(m)) &&
+        !isPopularPattern(m, lottery.mainMax);
+
+    var main = _generateMain(
       lottery,
       style,
       sorted,
       lockedNumbers: lockedMainNumbers,
       excludeNumbers: mainExclude,
     );
+    for (var attempt = 1;
+        attempt < _maxPatternAttempts && !acceptable(main);
+        attempt++) {
+      main = _generateMain(
+        lottery,
+        style,
+        sorted,
+        lockedNumbers: lockedMainNumbers,
+        excludeNumbers: mainExclude,
+      );
+    }
 
     // Supplementary lotteries (Saturday Lotto, Oz Lotto, etc.) only have
     // supplementary numbers in historical draws for prize matching.
@@ -249,6 +297,7 @@ class GeneratorService {
     required bool favourHigh,
     List<int> exclude = const [],
   }) {
+    if (history.isEmpty) return _pickRandom(min, max, count, exclude: exclude);
     final scores = _scoreNumbers(min, max, history);
     scores.removeWhere((k, _) => exclude.contains(k));
 

@@ -9,6 +9,7 @@ import '../models/generated_pick.dart';
 import '../models/lottery.dart';
 import '../data/seed_lotteries.dart';
 import '../services/generator_service.dart';
+import '../services/pick_coverage.dart';
 import '../services/lottery_service.dart';
 import '../services/analytics_service.dart';
 import '../services/draw_date_service.dart';
@@ -146,6 +147,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     });
   }
 
+  Future<List<List<int>>> _savedMainSets(String lotteryId) async {
+    final saved = await LocalStorageService.instance.getSavedPicks();
+    return [
+      for (final p in saved)
+        if (p.lotteryId == lotteryId) p.mainNumbers,
+    ];
+  }
+
   Future<void> _generate() async {
     setState(() {
       _isLoading = true;
@@ -158,10 +167,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       _selectedLottery.id,
       limit: 100,
     );
+    final savedSets = await _savedMainSets(_selectedLottery.id);
     final pick = GeneratorService.instance.generate(
       lottery: _selectedLottery,
       style: _selectedStyle,
       history: history,
+      avoidMainSets: savedSets,
     );
 
     await LocalStorageService.instance.saveLastLotteryId(_selectedLottery.id);
@@ -196,8 +207,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Future<void> _generateThreePicks() async {
     setState(() => _isThreePicksLoading = true);
     await Future.delayed(const Duration(milliseconds: 700));
+    final savedSets = await _savedMainSets(_selectedLottery.id);
 
-    final picks = List.generate(3, (i) {
+    final picks = generateThreePicks(_selectedLottery, (i) {
       final history = LotteryService.instance.getRecentDraws(
         _selectedLottery.id,
         limit: _kThreePicksWindows[i],
@@ -206,15 +218,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         lottery: _selectedLottery,
         style: _kThreePicksStyles[i],
         history: history,
+        avoidMainSets: savedSets,
       );
     });
-
-    final diversified = _diversifyBonusBalls(picks);
 
     if (!mounted) return;
     HapticFeedback.mediumImpact();
     setState(() {
-      _threePicks = diversified;
+      _threePicks = picks;
       _threePicksSaved = [false, false, false];
       _pick = null;
       _isSaved = false;
@@ -229,38 +240,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         source: 'home_inline',
       ),
     );
-  }
-
-  List<GeneratedPick> _diversifyBonusBalls(List<GeneratedPick> picks) {
-    if (!_selectedLottery.hasBonus) return picks;
-    // Supplementary lotteries (Saturday, Oz Lotto) have multiple supp numbers
-    // per pick — diversification doesn't apply; return as-is to avoid truncation.
-    if (_selectedLottery.bonusIsSupplementary) return picks;
-
-    final min = _selectedLottery.bonusMin!;
-    final max = _selectedLottery.bonusMax!;
-    final used = <int>{};
-    final pool = ([for (var i = min; i <= max; i++) i]..shuffle());
-
-    return picks.map((pick) {
-      if (pick.bonusNumbers == null || pick.bonusNumbers!.isEmpty) return pick;
-      var bonus = pick.bonusNumbers!.first;
-      if (used.contains(bonus)) {
-        final replacement = pool.firstWhere(
-          (n) => !used.contains(n),
-          orElse: () => bonus,
-        );
-        bonus = replacement;
-      }
-      used.add(bonus);
-      return GeneratedPick(
-        lotteryId: pick.lotteryId,
-        style: pick.style,
-        mainNumbers: pick.mainNumbers,
-        bonusNumbers: [bonus],
-        createdAt: pick.createdAt,
-      );
-    }).toList();
   }
 
   List<String> _threePicksLabels(AppLocalizations l10n) => [

@@ -577,10 +577,15 @@ class _CompleteMyNumbersScreenState extends State<CompleteMyNumbersScreen> {
       limit: 100,
     );
 
+    final saved = await LocalStorageService.instance.getSavedPicks();
     final pick = GeneratorService.instance.generate(
       lottery: widget.lottery,
       style: _selectedStyle,
       history: history,
+      avoidMainSets: [
+        for (final p in saved)
+          if (p.lotteryId == widget.lottery.id) p.mainNumbers,
+      ],
       lockedMainNumbers: _lockedMainNumbers.toList(),
       lockedBonusNumbers: _lockedBonusNumbers.toList(),
     );
