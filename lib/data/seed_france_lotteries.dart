@@ -1,9 +1,10 @@
 import '../models/lottery_draw.dart';
 
-const String kFranceLotteriesUpdatedAt = '2026-12-20';
+const String kFranceLotteriesUpdatedAt = '2026-12-22';
 
 /// 500 real France Loto draws from FDJ official API.
 final List<LotteryDraw> kFrLotoDraws = [
+  LotteryDraw(lotteryId: 'fr_loto', drawDate: DateTime(2026, 12, 21), mainNumbers: [8, 30, 34, 41, 46], bonusNumbers: [10]),
   LotteryDraw(lotteryId: 'fr_loto', drawDate: DateTime(2026, 12, 19), mainNumbers: [8, 10, 27, 39, 43], bonusNumbers: [5]),
   LotteryDraw(lotteryId: 'fr_loto', drawDate: DateTime(2026, 12, 16), mainNumbers: [3, 22, 33, 35, 37], bonusNumbers: [6]),
   LotteryDraw(lotteryId: 'fr_loto', drawDate: DateTime(2026, 12, 14), mainNumbers: [4, 6, 14, 28, 38], bonusNumbers: [7]),
@@ -503,7 +504,6 @@ final List<LotteryDraw> kFrLotoDraws = [
   LotteryDraw(lotteryId: 'fr_loto', drawDate: DateTime(2023, 10, 18), mainNumbers: [3, 13, 22, 46, 49], bonusNumbers: [1]),
   LotteryDraw(lotteryId: 'fr_loto', drawDate: DateTime(2023, 10, 16), mainNumbers: [6, 7, 25, 37, 47], bonusNumbers: [9]),
   LotteryDraw(lotteryId: 'fr_loto', drawDate: DateTime(2023, 10, 14), mainNumbers: [4, 13, 14, 20, 27], bonusNumbers: [1]),
-  LotteryDraw(lotteryId: 'fr_loto', drawDate: DateTime(2023, 10, 11), mainNumbers: [6, 10, 15, 16, 24], bonusNumbers: [8]),
 ];
 
 /// 500 real France EuroMillions draws from FDJ official API.
