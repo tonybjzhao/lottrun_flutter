@@ -1,9 +1,10 @@
 import '../models/lottery_draw.dart';
 
-const String kDeLotto6aus49DrawsUpdatedAt = '2026-12-23';
+const String kDeLotto6aus49DrawsUpdatedAt = '2026-12-24';
 
 /// 120 real German Lotto draws from lotto.net archives.
 final List<LotteryDraw> kDeLotto6aus49Draws = [
+  LotteryDraw(lotteryId: 'de_lotto_6aus49', drawDate: DateTime(2026, 12, 23), mainNumbers: [8, 16, 33, 36, 37, 45], bonusNumbers: [5]),
   LotteryDraw(lotteryId: 'de_lotto_6aus49', drawDate: DateTime(2026, 12, 19), mainNumbers: [14, 19, 26, 32, 44, 49], bonusNumbers: [4]),
   LotteryDraw(lotteryId: 'de_lotto_6aus49', drawDate: DateTime(2026, 12, 16), mainNumbers: [4, 6, 13, 22, 37, 42], bonusNumbers: [6]),
   LotteryDraw(lotteryId: 'de_lotto_6aus49', drawDate: DateTime(2026, 12, 12), mainNumbers: [4, 13, 16, 24, 25, 41], bonusNumbers: [3]),
@@ -123,5 +124,4 @@ final List<LotteryDraw> kDeLotto6aus49Draws = [
   LotteryDraw(lotteryId: 'de_lotto_6aus49', drawDate: DateTime(2025, 11, 8), mainNumbers: [2, 10, 16, 26, 39, 44], bonusNumbers: [0]),
   LotteryDraw(lotteryId: 'de_lotto_6aus49', drawDate: DateTime(2025, 11, 5), mainNumbers: [8, 20, 28, 33, 37, 49], bonusNumbers: [6]),
   LotteryDraw(lotteryId: 'de_lotto_6aus49', drawDate: DateTime(2025, 11, 1), mainNumbers: [7, 18, 28, 29, 35, 38], bonusNumbers: [9]),
-  LotteryDraw(lotteryId: 'de_lotto_6aus49', drawDate: DateTime(2025, 10, 29), mainNumbers: [5, 7, 9, 31, 43, 46], bonusNumbers: [9]),
 ];
