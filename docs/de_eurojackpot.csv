@@ -1,4 +1,5 @@
 lottery_id,draw_date,draw_number,main_1,main_2,main_3,main_4,main_5,supp_1,supp_2
+de_eurojackpot,2026-12-25,,8,29,34,44,49,2,6
 de_eurojackpot,2026-12-22,,3,17,19,34,43,9,12
 de_eurojackpot,2026-12-18,,2,17,26,40,46,4,6
 de_eurojackpot,2026-12-15,,2,15,17,27,33,2,9
@@ -118,4 +119,3 @@ de_eurojackpot,2025-11-14,,3,5,20,30,37,6,12
 de_eurojackpot,2025-11-11,,8,24,25,41,50,8,9
 de_eurojackpot,2025-11-07,,13,19,22,35,40,2,8
 de_eurojackpot,2025-11-04,,3,21,22,33,39,1,9
-de_eurojackpot,2025-10-31,,5,11,40,41,47,1,5
