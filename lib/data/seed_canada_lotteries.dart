@@ -128,6 +128,7 @@ final List<LotteryDraw> kCaLottoMaxDraws = [
 
 /// 120 real Lotto 6/49 draws from lotto.net archives.
 final List<LotteryDraw> kCaLotto649Draws = [
+  LotteryDraw(lotteryId: 'ca_lotto_649', drawDate: DateTime(2026, 12, 26), mainNumbers: [8, 12, 18, 20, 43, 48], bonusNumbers: [46]),
   LotteryDraw(lotteryId: 'ca_lotto_649', drawDate: DateTime(2026, 12, 23), mainNumbers: [17, 20, 30, 32, 41, 43], bonusNumbers: [14]),
   LotteryDraw(lotteryId: 'ca_lotto_649', drawDate: DateTime(2026, 12, 19), mainNumbers: [15, 16, 23, 29, 38, 45], bonusNumbers: [10]),
   LotteryDraw(lotteryId: 'ca_lotto_649', drawDate: DateTime(2026, 12, 16), mainNumbers: [3, 18, 26, 32, 39, 43], bonusNumbers: [5]),
@@ -247,5 +248,4 @@ final List<LotteryDraw> kCaLotto649Draws = [
   LotteryDraw(lotteryId: 'ca_lotto_649', drawDate: DateTime(2025, 11, 12), mainNumbers: [2, 6, 7, 38, 39, 41], bonusNumbers: [49]),
   LotteryDraw(lotteryId: 'ca_lotto_649', drawDate: DateTime(2025, 11, 8), mainNumbers: [12, 15, 16, 21, 29, 47], bonusNumbers: [35]),
   LotteryDraw(lotteryId: 'ca_lotto_649', drawDate: DateTime(2025, 11, 5), mainNumbers: [5, 16, 17, 30, 35, 46], bonusNumbers: [6]),
-  LotteryDraw(lotteryId: 'ca_lotto_649', drawDate: DateTime(2025, 11, 1), mainNumbers: [21, 22, 27, 33, 34, 44], bonusNumbers: [13]),
 ];
