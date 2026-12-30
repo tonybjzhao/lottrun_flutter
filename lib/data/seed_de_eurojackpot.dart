@@ -1,9 +1,10 @@
 import '../models/lottery_draw.dart';
 
-const String kDeEuroJackpotDrawsUpdatedAt = '2026-12-29';
+const String kDeEuroJackpotDrawsUpdatedAt = '2026-12-30';
 
 /// 120 real EuroJackpot draws from lotto.net archives.
 final List<LotteryDraw> kDeEuroJackpotDraws = [
+  LotteryDraw(lotteryId: 'de_eurojackpot', drawDate: DateTime(2026, 12, 29), mainNumbers: [6, 7, 21, 35, 47], bonusNumbers: [4, 12]),
   LotteryDraw(lotteryId: 'de_eurojackpot', drawDate: DateTime(2026, 12, 25), mainNumbers: [8, 29, 34, 44, 49], bonusNumbers: [2, 6]),
   LotteryDraw(lotteryId: 'de_eurojackpot', drawDate: DateTime(2026, 12, 22), mainNumbers: [3, 17, 19, 34, 43], bonusNumbers: [9, 12]),
   LotteryDraw(lotteryId: 'de_eurojackpot', drawDate: DateTime(2026, 12, 18), mainNumbers: [2, 17, 26, 40, 46], bonusNumbers: [4, 6]),
@@ -123,5 +124,4 @@ final List<LotteryDraw> kDeEuroJackpotDraws = [
   LotteryDraw(lotteryId: 'de_eurojackpot', drawDate: DateTime(2025, 11, 14), mainNumbers: [3, 5, 20, 30, 37], bonusNumbers: [6, 12]),
   LotteryDraw(lotteryId: 'de_eurojackpot', drawDate: DateTime(2025, 11, 11), mainNumbers: [8, 24, 25, 41, 50], bonusNumbers: [8, 9]),
   LotteryDraw(lotteryId: 'de_eurojackpot', drawDate: DateTime(2025, 11, 7), mainNumbers: [13, 19, 22, 35, 40], bonusNumbers: [2, 8]),
-  LotteryDraw(lotteryId: 'de_eurojackpot', drawDate: DateTime(2025, 11, 4), mainNumbers: [3, 21, 22, 33, 39], bonusNumbers: [1, 9]),
 ];
